@@ -1,0 +1,419 @@
+gpu-run: START g=1 mode=compile-active (conservative) cap=50% quota=32cores timeout=1800s :: bash run_pytest_subset.sh
+Running scope as unit: run-r375d7ed087044dbc944cf76ec3e7c437.scope
+[1m============================= test session starts ==============================[0m
+[1mcollecting ... [0mcollected 195 items
+
+test/nn/conv/test_gcn_conv.py::test_gcn_conv [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_conv_with_decomposed_layers [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_conv_with_sparse_input_feature [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_static_gcn_conv [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_conv_error [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_conv_flow [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_norm_gradient[layout0-False] [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_norm_gradient[layout0-True] [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_norm_gradient[layout1-False] [32mPASSED[0m
+test/nn/conv/test_gcn_conv.py::test_gcn_norm_gradient[layout1-True] [32mPASSED[0m
+test/nn/conv/test_gat_conv.py::test_gat_conv[False] [32mPASSED[0m
+test/nn/conv/test_gat_conv.py::test_gat_conv[True] [32mPASSED[0m
+test/nn/conv/test_gat_conv.py::test_gat_conv_with_edge_attr [32mPASSED[0m
+test/nn/conv/test_gat_conv.py::test_gat_conv_empty_edge_index[cpu] [32mPASSED[0m
+test/nn/conv/test_gat_conv.py::test_gat_conv_empty_edge_index[cuda:0] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_sage_conv[mean-False] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_sage_conv[mean-True] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_sage_conv[sum-False] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_sage_conv[sum-True] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_lazy_sage_conv[False] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_lazy_sage_conv[True] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_lstm_aggr_sage_conv [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_mlp_sage_conv [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_multi_aggr_sage_conv[aggr_kwargs0] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_multi_aggr_sage_conv[aggr_kwargs1] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_multi_aggr_sage_conv[aggr_kwargs2] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_multi_aggr_sage_conv[aggr_kwargs3] [32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_compile_multi_aggr_sage_conv[cpu] W1224 03:48:51.736000 1027903 torch/utils/flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[32mPASSED[0m
+test/nn/conv/test_sage_conv.py::test_compile_multi_aggr_sage_conv[cuda:0] [31mFAILED[0m
+test/nn/conv/test_graph_conv.py::test_graph_conv [32mPASSED[0m
+test/nn/conv/test_graph_conv.py::test_inheritance [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_basic [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_save [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_edge_index [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_commented_conv [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_kwargs_conv [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_out_of_bounds [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_jit [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_jit_save [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_aggr[add] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_aggr[sum] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_aggr[mean] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_aggr[min] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_aggr[max] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_conv_aggr[mul] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_static_graph_conv [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_multiple_aggr_conv[multi_aggr_tuple0] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_multiple_aggr_conv[multi_aggr_tuple1] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_multiple_aggr_conv_jit [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_copy [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_edge_conv [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_edge_conv_jit [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_hooks [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_modified_message_passing_hook [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_default_arg_conv [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_tuple_output [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_tuple_output_jit [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_explain_message [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_with_aggr_module[aggr_module0] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_with_aggr_module[aggr_module1] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_with_aggr_module[aggr_module2] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_with_aggr_module[aggr_module3] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_with_aggr_module[aggr_module4] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_with_aggr_module[aggr_module5] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_message_passing_int32_edge_index [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_traceable_my_conv_with_self_loops[4] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_traceable_my_conv_with_self_loops[8] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_traceable_my_conv_with_self_loops[2] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_traceable_my_conv_with_self_loops[0] [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_pickle [32mPASSED[0m
+test/nn/conv/test_message_passing.py::test_my_optional_edge_attr_conv [32mPASSED[0m
+test/nn/conv/test_edge_conv.py::test_edge_conv_conv [32mPASSED[0m
+test/nn/conv/test_edge_conv.py::test_dynamic_edge_conv [33mSKIPPED[0m (Pack...)
+test/nn/conv/test_gin_conv.py::test_gin_conv [32mPASSED[0m
+test/nn/conv/test_gin_conv.py::test_gine_conv [32mPASSED[0m
+test/nn/conv/test_gin_conv.py::test_gine_conv_edge_dim [32mPASSED[0m
+test/nn/conv/test_gin_conv.py::test_static_gin_conv [32mPASSED[0m
+test/nn/conv/test_gin_conv.py::test_static_gine_conv [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_validate [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_basic_aggregation[MeanAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_basic_aggregation[SumAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_basic_aggregation[MaxAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_basic_aggregation[MinAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_basic_aggregation[MulAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_basic_aggregation[VarAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_basic_aggregation[StdAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_var_aggregation [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_empty_std_aggregation [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_learnable_aggregation[True-SoftmaxAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_learnable_aggregation[True-PowerMeanAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_learnable_aggregation[False-SoftmaxAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_learnable_aggregation[False-PowerMeanAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_learnable_channels_aggregation[SoftmaxAggregation] [32mPASSED[0m
+test/nn/aggr/test_basic.py::test_learnable_channels_aggregation[PowerMeanAggregation] [32mPASSED[0m
+test/data/test_batch.py::test_batch_basic [32mPASSED[0m
+test/data/test_batch.py::test_index [32mPASSED[0m
+test/data/test_batch.py::test_edge_index [32mPASSED[0m
+test/data/test_batch.py::test_batch_with_sparse_tensor [33mSKIPPED[0m (Pack...)
+test/data/test_batch.py::test_batch_with_torch_coo_tensor [32mPASSED[0m
+test/data/test_batch.py::test_batching_with_new_dimension [32mPASSED[0m
+test/data/test_batch.py::test_pickling [32mPASSED[0m
+test/data/test_batch.py::test_recursive_batch [32mPASSED[0m
+test/data/test_batch.py::test_batching_of_batches [32mPASSED[0m
+test/data/test_batch.py::test_hetero_batch [32mPASSED[0m
+test/data/test_batch.py::test_pair_data_batching [32mPASSED[0m
+test/data/test_batch.py::test_batch_with_empty_list [32mPASSED[0m
+test/data/test_batch.py::test_nested_follow_batch [32mPASSED[0m
+test/data/test_batch.py::test_torch_sparse_batch[layout0] [32mPASSED[0m
+test/data/test_batch.py::test_torch_sparse_batch[layout1] [32mPASSED[0m
+test/data/test_batch.py::test_torch_sparse_batch[layout2] [32mPASSED[0m
+test/data/test_batch.py::test_torch_nested_batch [32mPASSED[0m
+test/data/test_data.py::test_data [32mPASSED[0m
+test/data/test_data.py::test_data_attr_cache [32mPASSED[0m
+test/data/test_data.py::test_data_attr_cache_not_shared [32mPASSED[0m
+test/data/test_data.py::test_to_heterogeneous_empty_edge_index [32mPASSED[0m
+test/data/test_data.py::test_data_subgraph [32mPASSED[0m
+test/data/test_data.py::test_data_subgraph_with_list_field [32mPASSED[0m
+test/data/test_data.py::test_data_empty_subgraph [32mPASSED[0m
+test/data/test_data.py::test_copy_data [32mPASSED[0m
+test/data/test_data.py::test_data_sort [32mPASSED[0m
+test/data/test_data.py::test_debug_data [32mPASSED[0m
+test/data/test_data.py::test_data_share_memory /opt/conda/lib/python3.12/multiprocessing/spawn.py:132: UserWarning: Could not find flash_attn package installed. Please try to install flash_attn whl pacakge using pip command and make sure it can be imported properly
+  self = reduction.pickle.load(from_parent)
+/opt/conda/lib/python3.12/multiprocessing/spawn.py:132: UserWarning: Could not find flash_attn package installed. Please try to install flash_attn whl pacakge using pip command and make sure it can be imported properly
+  self = reduction.pickle.load(from_parent)
+/opt/conda/lib/python3.12/multiprocessing/spawn.py:132: UserWarning: Could not find flash_attn package installed. Please try to install flash_attn whl pacakge using pip command and make sure it can be imported properly
+  self = reduction.pickle.load(from_parent)
+/opt/conda/lib/python3.12/multiprocessing/spawn.py:132: UserWarning: Could not find flash_attn package installed. Please try to install flash_attn whl pacakge using pip command and make sure it can be imported properly
+  self = reduction.pickle.load(from_parent)
+[32mPASSED[0m
+test/data/test_data.py::test_data_setter_properties [32mPASSED[0m
+test/data/test_data.py::test_data_update [32mPASSED[0m
+test/data/test_data.py::test_data_connected_components [32mPASSED[0m
+test/data/test_data.py::test_data_find_parent [32mPASSED[0m
+test/data/test_data.py::test_data_union [32mPASSED[0m
+test/data/test_data.py::test_basic_feature_store [32mPASSED[0m
+test/data/test_data.py::test_basic_graph_store [33mSKIPPED[0m (Package torc...)
+test/data/test_data.py::test_data_generate_ids [32mPASSED[0m
+test/data/test_data.py::test_data_with_tensor_frame [33mSKIPPED[0m (Package...)
+test/data/test_data.py::test_data_time_handling[8-4] [32mPASSED[0m
+test/data/test_data.py::test_data_inc [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader[0-cpu] [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader[0-cuda:0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader[2-cpu] [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader[2-cuda:0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader_on_disk_dataset[0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader_on_disk_dataset[2] [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader_fallbacks [32mPASSED[0m
+test/loader/test_dataloader.py::test_multiprocessing [32mPASSED[0m
+test/loader/test_dataloader.py::test_pin_memory [32mPASSED[0m
+test/loader/test_dataloader.py::test_heterogeneous_dataloader[0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_heterogeneous_dataloader[2] [32mPASSED[0m
+test/loader/test_dataloader.py::test_index_dataloader[0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_index_dataloader[2] [32mPASSED[0m
+test/loader/test_dataloader.py::test_edge_index_dataloader[None-0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_edge_index_dataloader[None-2] [32mPASSED[0m
+test/loader/test_dataloader.py::test_edge_index_dataloader[row-0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_edge_index_dataloader[row-2] [32mPASSED[0m
+test/loader/test_dataloader.py::test_edge_index_dataloader[col-0] [32mPASSED[0m
+test/loader/test_dataloader.py::test_edge_index_dataloader[col-2] [32mPASSED[0m
+test/loader/test_dataloader.py::test_dataloader_tensor_frame [33mSKIPPED[0m
+test/loader/test_dataloader.py::test_dataloader_sparse [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_validate [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter[sum-cpu] [33mSKIPPED[0m (Package t...)
+test/utils/test_scatter.py::test_scatter[sum-cuda:0] [33mSKIPPED[0m (Packag...)
+test/utils/test_scatter.py::test_scatter[add-cpu] [33mSKIPPED[0m (Package t...)
+test/utils/test_scatter.py::test_scatter[add-cuda:0] [33mSKIPPED[0m (Packag...)
+test/utils/test_scatter.py::test_scatter[mean-cpu] [33mSKIPPED[0m (Package ...)
+test/utils/test_scatter.py::test_scatter[mean-cuda:0] [33mSKIPPED[0m (Packa...)
+test/utils/test_scatter.py::test_scatter[min-cpu] [33mSKIPPED[0m (Package t...)
+test/utils/test_scatter.py::test_scatter[min-cuda:0] [33mSKIPPED[0m (Packag...)
+test/utils/test_scatter.py::test_scatter[max-cpu] [33mSKIPPED[0m (Package t...)
+test/utils/test_scatter.py::test_scatter[max-cuda:0] [33mSKIPPED[0m (Packag...)
+test/utils/test_scatter.py::test_scatter_backward[sum-cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[sum-cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[add-cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[add-cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[mean-cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[mean-cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[min-cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[min-cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[max-cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_backward[max-cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_any[cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_any[cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_group_argsort[False-4-cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_group_argsort[False-4-cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_group_argsort[True-4-cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_group_argsort[True-4-cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_argmax[cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_scatter_argmax[cuda:0] [32mPASSED[0m
+test/utils/test_scatter.py::test_group_cat[cpu] [32mPASSED[0m
+test/utils/test_scatter.py::test_group_cat[cuda:0] [32mPASSED[0m
+test/utils/test_coalesce.py::test_coalesce [32mPASSED[0m
+test/utils/test_coalesce.py::test_coalesce_without_duplicates [32mPASSED[0m
+test/utils/test_coalesce.py::test_coalesce_jit [32mPASSED[0m
+test/utils/test_degree.py::test_degree [32mPASSED[0m
+test/utils/test_softmax.py::test_softmax [32mPASSED[0m
+test/utils/test_softmax.py::test_softmax_backward [32mPASSED[0m
+test/utils/test_softmax.py::test_softmax_dim [32mPASSED[0m
+test/nn/pool/test_avg_pool.py::test_avg_pool_x [32mPASSED[0m
+test/nn/pool/test_avg_pool.py::test_avg_pool [32mPASSED[0m
+test/nn/pool/test_avg_pool.py::test_avg_pool_neighbor_x [32mPASSED[0m
+
+=================================== FAILURES ===================================
+[31m[1m__________________ test_compile_multi_aggr_sage_conv[cuda:0] ___________________[0m
+[1m[31mtest/nn/conv/test_sage_conv.py[0m:148: in test_compile_multi_aggr_sage_conv
+    [0mout = compiled_conv(x, edge_index)[90m[39;49;00m
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m../../venv-pyg/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py[0m:511: in __call__
+    [0m[94mreturn[39;49;00m [96msuper[39;49;00m().[92m__call__[39;49;00m(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m../../venv-pyg/lib/python3.12/site-packages/torch/nn/modules/module.py[0m:1778: in _wrapped_call_impl
+    [0m[94mreturn[39;49;00m [96mself[39;49;00m._call_impl(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m../../venv-pyg/lib/python3.12/site-packages/torch/nn/modules/module.py[0m:1789: in _call_impl
+    [0m[94mreturn[39;49;00m forward_call(*args, **kwargs)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m../../venv-pyg/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py[0m:1183: in compile_wrapper
+    [0m[94mraise[39;49;00m e.remove_dynamo_frames() [94mfrom[39;49;00m[90m [39;49;00m[94mNone[39;49;00m  [90m# see TORCHDYNAMO_VERBOSE=1[39;49;00m[90m[39;49;00m
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m../../venv-pyg/lib/python3.12/site-packages/torch/_inductor/scheduler.py[0m:8499: in create_backend
+    [0m[94mraise[39;49;00m TritonMissing(inspect.currentframe())[90m[39;49;00m
+[1m[31mE   torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton[0m
+[1m[31mE   [0m
+[1m[31mE   Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"[0m
+------------------------------ Captured log call -------------------------------
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:convert_frame.py:303 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:output_graph.py:2841 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:guards.py:4552 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2009 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:convert_frame.py:303 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:276 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:514 
+[35mDEBUG   [0m torch.__trace:meta_utils.py:2271 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:output_graph.py:2841 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2389 
+[35mDEBUG   [0m torch.__trace:autograd_cache.py:1131 
+[35mDEBUG   [0m torch.__trace:compile_fx.py:2625 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:compile_fx.py:2656 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:graph_compile.py:1797 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:graph_compile.py:1818 
+[35mDEBUG   [0m torch.__trace:graph_compile.py:1868 
+[35mDEBUG   [0m torch.__trace:graph_compile.py:1886 
+[35mDEBUG   [0m torch.__trace:graph_compile.py:1890 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:compile_fx.py:1315 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:compile_fx.py:1366 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:compile_fx.py:1404 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:convert_frame.py:2134 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2350 
+[35mDEBUG   [0m torch.__trace:utils.py:2009 
+[35mDEBUG   [0m torch.__trace:utils.py:2350
+[33m=============================== warnings summary ===============================[0m
+test/conftest.py:7
+  ~/pyg-mars-work/src/test/conftest.py:7: UserWarning: Could not find flash_attn package installed. Please try to install flash_attn whl pacakge using pip command and make sure it can be imported properly
+    import torch
+
+test/nn/conv/test_gcn_conv.py::test_gcn_conv
+  ~/pyg-mars-work/src/torch_geometric/utils/sparse.py:345: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at ~/mars-build/src-2.13/pytorch-mars/aten/src/ATen/Context.cpp:820.)
+    adj = torch.sparse_csc_tensor(
+
+test/nn/conv/test_sage_conv.py::test_compile_multi_aggr_sage_conv[cuda:0]
+  ~/venv-pyg/lib/python3.12/site-packages/torch/_inductor/compile_fx.py:321: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+    warnings.warn(
+
+test/loader/test_dataloader.py: 17 warnings
+  /opt/conda/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=1027903) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+test/utils/test_scatter.py::test_scatter_backward[min-cuda:0]
+  ~/pyg-mars-work/src/torch_geometric/utils/_scatter.py:91: UserWarning: The usage of `scatter(reduce='min')` can be accelerated via the 'torch-scatter' package, but it was not found
+    warnings.warn(
+
+test/utils/test_scatter.py::test_scatter_backward[max-cuda:0]
+  ~/pyg-mars-work/src/torch_geometric/utils/_scatter.py:91: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m test/nn/conv/test_sage_conv.py::[1mtest_compile_multi_aggr_sage_conv[cuda:0][0m - torch._inductor.exc.TritonMissing: Cannot find a working triton installatio...
+[31m====== [31m[1m1 failed[0m, [32m179 passed[0m, [33m15 skipped[0m, [33m22 warnings[0m[31m in 94.59s (0:01:34)[0m[31m =======[0m
+gpu-run: END rc=1 :: bash run_pytest_subset.sh

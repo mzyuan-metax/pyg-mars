@@ -1,0 +1,19 @@
+~/pyg-mars-work/verify_gnn_ops.py:34: UserWarning: Could not find flash_attn package installed. Please try to install flash_attn whl pacakge using pip command and make sure it can be imported properly
+  import torch
+torch=2.13.1+torch2.13.1-hpcc3.10.2.6 pyg=2.8.1 device=cpu cuda_available=False
+[PASS] data/batch: Batch construction + node/edge offsets  num_nodes=64 edges=160
+[PASS] data/loader: DataLoader batching  batch num_nodes=32 edges=80
+[PASS] utils/scatter: sum/mean/max/min/mul vs native torch  sum=0.00e+00 mean=0.00e+00 max=0.00e+00 min=0.00e+00 mul=0.00e+00
+[PASS] nn/aggr: Sum/Mean/Max/Min/Multi vs slice reference  sum=0.00e+00 mean=0.00e+00 max=0.00e+00 min=0.00e+00 multi=0.00e+00
+[PASS] nn/GCNConv: fwd vs indep. reference + bwd GPU-vs-CPU  fwd_diff=2.38e-07 grad_diff=0.00e+00
+[PASS] nn/SAGEConv: fwd vs indep. reference + bwd GPU-vs-CPU  fwd_diff=2.38e-07 grad_diff=0.00e+00
+[PASS] nn/GraphConv: fwd vs indep. reference + bwd GPU-vs-CPU  fwd_diff=4.77e-07 grad_diff=0.00e+00
+[PASS] nn/GATConv(h=2): fwd vs indep. reference + bwd GPU-vs-CPU  fwd_diff=0.00e+00 grad_diff=0.00e+00
+[PASS] nn/MessagePassing: custom message vs index_add reference + bwd  fwd_diff=0.00e+00 grad_finite=True
+[PASS] utils/to_dense_batch: dense padding  shape=(2, 12, 6)
+[PASS] datasets: Planetoid Cora/CiteSeer (offline raw) + GCN GPU fwd  Cora:N=2708,E=10556,F=1433,C=7 | CiteSeer:N=3327,E=9104,F=3703,C=6
+Processing...
+Done!
+[PASS] datasets: FakeDataset + StochasticBlockModel (synthetic, GPU fwd)  Fake:N=33,E=326,out=(33, 4) | SBM:N=30,E=70,out=(30, 4)
+
+=== SUMMARY: 12/12 PASS ===

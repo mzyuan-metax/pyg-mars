@@ -1,0 +1,31 @@
+# pyg-mars 依赖精确版本（单一事实源）
+# 安装：mars/scripts/install_deps.sh（离线感知：wheelhouse 在位时 --no-index）
+# 说明：torch 为 mars torch（pytorch-mars 兄弟仓产物，H2D 修复版）；
+#       其余为 PyG 2.8.1 核心依赖 + 验证/合成数据集依赖（纯 Python 或 cp312 wheel）。
+
+# --- 框架（mars torch，wheel 本地段含 SDK 标识） ---
+torch==2.13.1+torch2.13.1.hpcc3.10.2.6
+
+# --- mars torch 运行依赖 ---
+filelock
+typing-extensions>=4.10.0
+setuptools>=77.0.3
+sympy>=1.13.3
+networkx>=2.5.1
+jinja2
+fsspec>=0.8.5
+
+# --- PyG 2.8.1 核心依赖 ---
+aiohttp==3.14.5
+numpy==1.26.4
+psutil>=5.8.0
+pyparsing==3.3.4
+requests==2.34.2
+tqdm==4.70.2
+xxhash==4.1.0
+
+# --- 验证/数据集/构建依赖 ---
+scipy==1.13.1          # Planetoid raw 解析（scipy.sparse）等
+scikit-learn==1.5.2    # StochasticBlockModelDataset（sklearn.datasets.make_classification）
+pytest==9.2.0          # 上游测试子集
+flit_core>=3.12,<4     # wheel 构建后端（纯 Python）
