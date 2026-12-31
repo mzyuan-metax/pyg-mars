@@ -1,152 +1,192 @@
 # pyg-mars
 
-PyTorch Geometric（PyG）在 Mars HTHPCC 平台（htcore 目标）的移植：图神经网络库
-完整运行于 mars torch（hcPyTorch，`torch.cuda` 映射）之上。本移植为**零源码语义改动**
-的集成验证型移植——PyG 核心为纯 Python + PyTorch 实现，移植工作集中在离线依赖栈
-对齐、隔离环境构建与真卡数值验证。
+[中文版](README_CN.md)
 
-> 上游源：[pyg-team/pytorch_geometric](https://github.com/pyg-team/pytorch_geometric)（MIT）。
+## 1. Overview
 
-## 1. 概述
+1. **Upstream**: PyTorch Geometric (PyG) is a mainstream graph neural network
+   (GNN) library providing graph data abstractions (`Data`/`Batch`),
+   message-passing neural network layers (65+ convolution variants including
+   GCN, GAT, GraphSAGE), aggregation/pooling operators, dataset interfaces,
+   and a training toolchain.
+2. **This repository**: a port of PyG 2.8.1 to the Mars HTHPCC platform — a
+   zero-source-change integration-verification port. The PyG core is pure
+   Python on PyTorch, and since 2.4 the upstream implements scatter
+   aggregation natively in PyTorch (no torch_scatter/torch_sparse CUDA
+   extensions needed), so this port involves no CUDA extension compilation
+   and runs directly on the `torch.cuda` mapping of mars torch.
+3. **API compatibility**: the upstream `import torch_geometric` namespace and
+   API usage are preserved exactly.
 
-PyTorch Geometric 是主流图神经网络（GNN）库，提供图数据抽象（`Data`/`Batch`）、
-消息传递神经网络层（GCN、GAT、GraphSAGE 等 65+ 种卷积层）、聚合/池化算子、
-数据集接口与训练工具链。本仓库将其完整运行在 Mars HTHPCC 软件栈上：PyG 2.4 起
-scatter 聚合等核心算子已纯 PyTorch 化（不再依赖 torch_scatter/torch_sparse CUDA
-扩展），因此本移植无需任何 CUDA 扩展编译，核心路径直接运行于 mars torch 的
-`torch.cuda` 映射之上。
+> Upstream source: [pyg-team/pytorch_geometric](https://github.com/pyg-team/pytorch_geometric) (MIT).
 
-> 上游源：[pyg-team/pytorch_geometric](https://github.com/pyg-team/pytorch_geometric)（MIT）。
+### Versions
 
-### 版本
-
-| 分支 | 版本 | 特性要点 |
+| Branch | Upstream version | Notes |
 |---|---|---|
-| `main` | 2.8.1 | 当前版本线：完整 GNN 层/聚合/池化/数据集栈，纯 PyTorch scatter 路径 |
-| `v2.8.1` | 2.8.1 | 与上游 2.8.1 release 对齐的发布分支 |
+| `main` (default) | 2.8.1 | Current version line: full GNN layer / aggregation / pooling / dataset stack, pure PyTorch scatter path |
+| `2.8.1` | 2.8.1 | Release branch aligned with upstream 2.8.1 (tag `v2.8.1`) |
 
-> 版本线与发布标识（含 SDK 版本）见 [AGENTS.md](AGENTS.md) 与 tags；本节只记上游版本，
-> README 全文不出现 SDK 版本号。
+> The version line and release identifiers (incl. SDK version) live in
+> [AGENTS.md](AGENTS.md) and the tags; this section records upstream versions
+> only, and no SDK version numbers appear anywhere in this README.
 
-## 2. 特性
+## 2. Features
 
-**支持**：
-- 图数据抽象与批处理：`Data`/`HeteroData`/`Batch`/`DataLoader`（真卡验证构建、偏移、批处理正确性）
-- 消息传递核心：`MessagePassing` 基类 + scatter 聚合（sum/mean/max/min/mul，纯 PyTorch 原生路径，vs 原生 torch 参考位级~1e-7 一致）
-- 核心 GNN 层（真卡前向+反向 vs 独立参考实现）：`GCNConv`、`GATConv`、`SAGEConv`、`GraphConv`、`EdgeConv`、`GINConv`
-- 聚合算子：`SumAggregation`/`MeanAggregation`/`MaxAggregation`/`MinAggregation`/`MultiAggregation` 等
-- 池化层：`AvgPoolAggregation` 等（上游测试子集验证）
-- 数据集：离线预置 raw 数据的 `Planetoid`（Cora/CiteSeer 真卡验证）、合成数据集 `FakeDataset`/`StochasticBlockModelDataset`
-- 全部 67 个 conv 导出、27 个聚合、31 个池化、45 个模型 API 面存在且可导入（纯 Python，上游原样）
-- 纯 Python wheel 打包（`py3-none-any`，版本=上游版本）
+**Supported**:
 
-**不支持 / 已知限制**：
-- `torch.compile`/Inductor 编译路径：需 hcTriton（本环境 venv 未装 triton；eager 路径全功能可用）
-- 可选扩展依赖未安装：graphgym（pytorch-lightning/yacs）、explain（captum）、llm（transformers 生态）、benchmark（matplotlib/wandb）、rag——共 111 个 API 面标记为受限（原因与替代路径见 [COVERAGE.md](COVERAGE.md)）
-- 数据集自动下载（`download()`）需外网：离线环境用预置 raw 数据或合成数据集（已验证两条路径）
-- `CuGraphSAGEConv`/`CuGraphGATConv` 需 cuGraph 运行时（未安装）
-- 分布式（`torch.distributed`/HCCL 多卡）未在本移植范围验证
-- torch_scatter/torch_sparse/torch_spline_conv CUDA 扩展：PyG 2.4+ 核心不再依赖，本移植不提供（上游测试中相应 `withPackage` 门控用例诚实 skip）
+1. Graph data abstractions and batching: `Data` / `HeteroData` / `Batch` /
+   `DataLoader` (construction, offsets, and batching correctness verified on
+   real hardware)
+2. Message-passing core: `MessagePassing` base class + scatter aggregation
+   (sum/mean/max/min/mul, native pure-PyTorch path, ~1e-7 parity vs the
+   native torch reference)
+3. Core GNN layers (real-hardware forward + backward vs independent reference
+   implementations): `GCNConv`, `GATConv`, `SAGEConv`, `GraphConv`,
+   `EdgeConv`, `GINConv`
+4. Aggregation operators: `SumAggregation` / `MeanAggregation` /
+   `MaxAggregation` / `MinAggregation` / `MultiAggregation`, etc.
+5. Pooling layers: the `avg_pool` family (verified via the upstream test
+   subset)
+6. Datasets: offline `Planetoid` with pre-staged raw data (Cora/CiteSeer
+   verified on real hardware); synthetic `FakeDataset` /
+   `StochasticBlockModelDataset`
+7. All 67 conv exports, 27 aggregations, 31 pooling, and 45 model API
+   surfaces exist and are importable (pure Python, upstream as-is)
+8. Pure-Python wheel packaging (`py3-none-any`, version = upstream version)
 
-## 3. 功能
+**Unsupported / known limitations**:
 
-- 图神经网络训练/推理全栈：数据加载 → 批处理 → 消息传递层 → 聚合/池化 → 损失/指标
-- 离线真卡工作流：隔离 venv + 离线 wheelhouse 安装 + Mars GPU 数值验证
-- 合成图与预置数据集两条离线数据路径（无需外网）
+1. `torch.compile` / Inductor path: requires hcTriton (no triton in the
+   verified venv; the eager path is fully functional)
+2. Optional extras not installed: graphgym (pytorch-lightning/yacs), explain
+   (captum), llm (transformers ecosystem), benchmark (matplotlib/wandb), rag
+   — 111 API surfaces marked limited (reasons and workarounds in
+   [COVERAGE.md](COVERAGE.md))
+3. Dataset auto-download (`download()`) requires internet access: use
+   pre-staged raw data or synthetic datasets in air-gapped environments (both
+   paths verified)
+4. `CuGraphSAGEConv` / `CuGraphGATConv` require the cuGraph runtime (not
+   installed)
+5. Distributed (`torch.distributed` / HCCL multi-GPU) is outside the
+   verification scope of this port
+6. torch_scatter / torch_sparse / torch_spline_conv CUDA extensions: not
+   required by the PyG 2.4+ core and not provided here (upstream
+   `withPackage`-gated tests skip honestly)
 
-**测试覆盖**（项目有什么测什么）：
+## 3. Functionality
 
-| 覆盖类别 | 覆盖率 | 清单 |
+1. Full-stack GNN training/inference: data loading → batching →
+   message-passing layers → aggregation/pooling → loss/metrics
+2. Offline real-hardware workflow: isolated venv + offline wheelhouse install
+   + Mars GPU numerical verification
+3. Two offline data paths: synthetic graphs and pre-staged datasets (no
+   internet required)
+
+**Test coverage** (test what the project has):
+
+| Category | Result | Report |
 |---|---|---|
-| 算子 | 核心 12/12 组验证通过；GNN 层存在 67/67，独立/上游测试验证 6/65 具体层 + MessagePassing 基类（9.2%） | [ops-coverage.md](mars/reports/ops-coverage.md) |
-| 函数 API | 625/736，支持率 84.9%（tier1 独立验证 31 + tier2 可导入 594；tier3 受限 111 逐项原因见清单） | [api-coverage.md](mars/reports/api-coverage.md) |
+| Operators | Core 12/12 groups PASS (GPU + CPU tracks); conv layers 67/67 importable, 6/65 concrete layers + MessagePassing base independently verified | [ops-coverage.md](mars/reports/ops-coverage.md) |
+| Function API | 625/736, support rate 84.9% (tier1 independently verified 31 + tier2 importable 594; 111 limited items itemized with reasons) | [api-coverage.md](mars/reports/api-coverage.md) |
 
-> 上游测试套件子集：179 passed / 1 failed（torch.compile 需 hcTriton，诚实定界）/
-> 15 skipped（上游 `withPackage` 可选依赖门控），明细见
-> [pytest-subset.md](mars/reports/pytest-subset.md)。不支持项与原因逐项见
-> [COVERAGE.md](COVERAGE.md) 与 mars/reports/ 清单。
+> Upstream test suite subset: 179 passed / 1 failed (torch.compile requires
+> hcTriton — honestly bounded) / 15 skipped (upstream `withPackage` optional
+> dependency gating); details in [pytest-subset.md](mars/reports/pytest-subset.md).
+> Unsupported items and reasons: [COVERAGE.md](COVERAGE.md) and the
+> mars/reports/ listings.
 
-## 4. 提示词
+## 4. Prompt
 
-复制以下提示词给 AI agent（完整版与约束见 [mars/PROMPT.md](mars/PROMPT.md)）：
+Copy the prompt below to an AI agent (full version and constraints in
+[mars/PROMPT.md](mars/PROMPT.md)):
 
 ```text
-在 Mars HTHPCC 真机环境部署并验证 PyG（torch_geometric），按序执行、每步报告结果、失败即止：
-1. 创建隔离 venv（Python 3.12），离线安装 mars torch 与 PyG 依赖 wheelhouse（--no-index）；
-2. 构建并安装 torch_geometric 纯 Python wheel（flit，--no-build-isolation）；
-3. 设置 HPCC_PATH 后冒烟：import torch/torch_geometric、torch.cuda.is_available()；
-4. 运行 mars/tests/verify_gnn_ops.py（GPU 轨）：Data/Batch、scatter、GCN/GAT/SAGE/GraphConv
-   前向+反向 vs 独立参考、Cora/CiteSeer 离线数据集，要求全 PASS 且 stderr 零 HCR；
-5. 运行上游测试子集 mars/scripts/run_pytest_subset.sh，记录 passed/failed/skipped。
+Deploy and verify PyG (torch_geometric) on a Mars HTHPCC real machine; execute
+in order, report each step, stop on failure:
+1. Create an isolated venv (Python 3.12); install mars torch and the PyG
+   dependency wheelhouse offline (--no-index);
+2. Build and install the torch_geometric pure-Python wheel (flit,
+   --no-build-isolation);
+3. Smoke test with HPCC_PATH exported: import torch / torch_geometric,
+   torch.cuda.is_available();
+4. Run mars/tests/verify_gnn_ops.py (GPU track): Data/Batch, scatter,
+   GCN/GAT/SAGE/GraphConv forward + backward vs independent reference,
+   Cora/CiteSeer offline datasets; require all PASS and zero HCR on stderr;
+5. Run the upstream test subset mars/scripts/run_pytest_subset.sh and record
+   passed/failed/skipped.
 ```
 
-## 5. 编译
+## 5. Build
 
-PyG 核心为纯 Python，无编译步骤；wheel 构建（需先决：Python 3.12 venv + `flit_core`）：
+The PyG core is pure Python — there is no compilation step. Wheel build
+(prerequisites: Python 3.12 venv + `flit_core`):
 
 ```bash
 pip wheel --no-deps --no-build-isolation -w dist .
-# 产物：dist/torch_geometric-2.8.1-py3-none-any.whl
+# artifact: dist/torch_geometric-2.8.1-py3-none-any.whl
 ```
 
-依赖与环境要求统一见下方 Requirements 节；离线安装脚本见
-[mars/scripts/install_deps.sh](mars/scripts/install_deps.sh)。
+Dependencies and environment: see Requirements below; offline install script:
+[mars/scripts/install_deps.sh](mars/scripts/install_deps.sh).
 
-## 6. 验证
+## 6. Verification
 
 ```bash
-# 核心 GNN 算子验证（GPU 轨；CPU 轨换 --device cpu）
+# Core GNN operator verification (GPU track; use --device cpu for the CPU track)
 python mars/tests/verify_gnn_ops.py --device cuda --root <datasets_root>
-# 上游测试套件子集（16 个测试文件，conv/aggr/data/loader/utils/pool）
+# Upstream test suite subset (16 test files: conv/aggr/data/loader/utils/pool)
 bash mars/scripts/run_pytest_subset.sh
 ```
 
-测试条件：Mars GPU、HTHPCC SDK 与 mars torch 就绪、`HPCC_PATH` 环境变量已设置
-（mars torch 的必需门槛，见 AGENTS.md §5）；数据集验证需预置 Planetoid raw 数据
-或使用合成数据集。逐项结果与数值见 AGENTS.md §6 与 mars/reports/。
+Conditions: Mars GPU, HTHPCC SDK and mars torch ready, `HPCC_PATH` exported
+(a hard requirement of mars torch — see [AGENTS.md](AGENTS.md) §5); dataset
+verification needs pre-staged Planetoid raw data or synthetic datasets.
+Per-item results and numbers: [AGENTS.md](AGENTS.md) §6 and mars/reports/.
 
-## 7. 运行（Demo）
+## 7. Run (Demo)
 
-离线 Cora 图 + GCN 前向/单步训练 Demo（数据集 raw 文件预置后无需外网）：
+Offline Cora graph + GCN forward / one-step training demo (no internet needed
+once the dataset raw files are pre-staged):
 
 ```bash
 python mars/tests/demo_cora_gcn.py --root <datasets_root> --device cuda
 ```
 
-Demo 内容：`Planetoid('Cora')` 加载（2708 节点/1433 维特征）→ `GCNConv` 真卡前向
-→ 反向传播单步参数更新 → 与 CPU 参考对拍。完整算子验证见
-[verify_gnn_ops.py](mars/tests/verify_gnn_ops.py)。
+The demo loads `Planetoid('Cora')` (2708 nodes / 1433-dim features) → runs
+`GCNConv` forward on real hardware → one backward parameter update → compares
+against the CPU reference. Full operator verification:
+[verify_gnn_ops.py](mars/tests/verify_gnn_ops.py); GPU/CPU performance
+baseline: [mars/PERF.md](mars/PERF.md).
 
 ## 8. Requirements
 
-- **硬件**：Mars GPU
-- **软件门槛**：HTHPCC SDK ≥ 3.10.2.6；Python ≥ 3.10（本移植验证基线 3.12）
-- **关键依赖**：
+1. **Hardware**: Mars GPU
+2. **Software floor**: HTHPCC SDK ≥ 3.10.2.6; Python ≥ 3.10 (verified baseline 3.12)
+3. **Key dependencies** (exact pins in the dependency file):
 
-| 依赖 | 版本 | 说明 |
+| Dependency | Version | Notes |
 |---|---|---|
-| [pytorch-mars](https://github.com/mzyuan-metax/pytorch-mars) | torch 2.13.1 | mars torch（hcPyTorch，`torch.cuda` 映射） |
-| numpy | 1.26.4 | 数值基础 |
-| scipy | 1.13.1 | 数据集 raw 解析等 |
-| networkx | 3.7 | torch 依赖 + 图算法 |
-| aiohttp / fsspec / jinja2 / requests / tqdm / psutil / pyparsing / xxhash | 见 requirements | PyG 核心依赖（纯 Python 或 cp312 wheel） |
-| pytest | 9.2.0 | 测试子集 |
-| scikit-learn | 1.5.2 | 合成数据集（SBM）依赖 |
+| [pytorch-mars](https://github.com/mzyuan-metax/pytorch-mars) | torch 2.13.1 | mars torch (hcPyTorch, `torch.cuda` mapping) |
+| numpy | 1.26.4 | numerical foundation |
+| scipy | 1.13.1 | dataset raw parsing, etc. |
+| networkx | >= 2.5.1 | torch dependency + graph algorithms |
+| aiohttp / fsspec / jinja2 / requests / tqdm / psutil / pyparsing / xxhash | see requirements | PyG core dependencies |
+| pytest | 9.2.0 | test subset |
+| scikit-learn | 1.5.2 | synthetic dataset (SBM) dependency |
 
-依赖精确版本锁定于 [mars/requirements.txt](mars/requirements.txt)；离线感知安装脚本
-[mars/scripts/install_deps.sh](mars/scripts/install_deps.sh)（真机无 pip 源时走
-`--no-index --find-links <wheelhouse>`）。
+Dependency file: [mars/requirements.txt](mars/requirements.txt); offline-aware
+installer: [mars/scripts/install_deps.sh](mars/scripts/install_deps.sh)
+(`--no-index --find-links <wheelhouse>` when no pip source is available).
 
-## 9. Release 情况
+## 9. Releases
 
-- tag：`v2.8.1`（与上游同名）；发布分支 `main` + `v2.8.1`
-- 预编译 wheel：`torch_geometric-2.8.1-py3-none-any.whl`（纯 Python，`py3-none-any`，
-  版本=上游版本），作为 Release 附件发布
-- Releases 页：`https://github.com/mzyuan-metax/pyg-mars/releases`
-- 许可：MIT（见 [LICENSE](LICENSE)）；学术引用见上游
-  [CITATION.cff](CITATION.cff) 与 CHANGELOG。
-
-## 10. 免责声明
+1. Tag `v2.8.1` (same name as upstream); release branches `main` + `2.8.1`
+2. Prebuilt wheel `torch_geometric-2.8.1-py3-none-any.whl` (pure Python,
+   version = upstream version) attached to the release
+3. Releases page: <https://github.com/mzyuan-metax/pyg-mars/releases>
+4. License: MIT (see [LICENSE](LICENSE)); academic citation: upstream
+   [CITATION.cff](CITATION.cff) and CHANGELOG
 
 ## Disclaimer / 免责声明
 
